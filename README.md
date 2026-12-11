@@ -73,7 +73,11 @@ Keep real credentials in local environment files or deployment settings. Do not 
 
 ## Deployment
 
-The frontend and backend can be deployed as separate services. Build the frontend with `npm run build` from `frontend` and serve its `dist` directory. Run the backend from `backend` with:
+The repository includes a Render Blueprint in `render.yaml`. Create a Render Blueprint from the GitHub repository to provision the backend web service and frontend static site. The Blueprint connects the frontend's `VITE_API_URL` to the backend host. During Blueprint setup, provide `ALLOWED_ORIGINS` as the frontend origin (for example, `https://ai-research-assistant-frontend.onrender.com`). The backend also accepts a host-only value and converts it to an HTTPS origin.
+
+Add `OPENROUTER_API_KEY` to the backend service's Render environment if live model responses are needed. It is marked `sync: false`, so Render prompts for it without storing a key in this repository. You can also deploy the services separately and set `VITE_API_URL` to the backend URL and `ALLOWED_ORIGINS` to the frontend origin (comma-separated if there is more than one).
+
+The frontend production build can be created with `npm ci && npm run build` from `frontend`; Render serves its `dist` directory. The backend runs from `backend` with:
 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port $PORT
